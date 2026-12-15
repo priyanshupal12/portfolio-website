@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --paper: #fffaf2;
+  --ink: #16161a;
+  --muted: #55555f;
+  --card: #ffffff;
+  --sky: #cad6ff; /* dominant colour block */
+  --peach: #ffd8c2; /* support colour block */
+  --cobalt: #3b4cff; /* sharp accent */
+  --on-cobalt: #ffffff;
+  --grain-opacity: 0.09;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318;
+    --ink: #f3f1ec;
+    --muted: #aeadb8;
+    --card: #1d1d24;
+    --sky: #2b3463;
+    --peach: #533426;
+    --cobalt: #8f9bff;
+    --on-cobalt: #131318;
+    --grain-opacity: 0.06;
+  }
+}
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-sky: var(--sky);
+  --color-peach: var(--peach);
+  --color-cobalt: var(--cobalt);
+  --color-on-cobalt: var(--on-cobalt);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-jakarta), sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+/* Film-grain texture over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: url("/textures/grain.svg");
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  body::after {
+    mix-blend-mode: screen;
+  }
+}
+
+* {
+  min-width: 0;
+}
+
+::selection {
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+input,
+textarea {
+  font-size: 16px;
+}
+
+/* Neo-brutalist boxes: ink border + hard offset shadow */
+.brut {
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.brut-sm {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.press {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.press:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.press:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* Textures */
+.dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--ink) 22%, transparent) 1.2px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+
+.paper-tex {
+  background-image: url("/textures/paper.svg");
+}
+
+.ph {
+  background-color: color-mix(in oklab, var(--card) 55%, var(--sky));
+  background-image:
+    url("/textures/paper.svg"),
+    repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in oklab, var(--ink) 7%, transparent) 10px 11px);
+}
+
+/* Masking tape strip */
+.tape {
+  background: color-mix(in oklab, var(--peach) 80%, transparent);
+  background-image: url("/textures/paper.svg");
+  clip-path: polygon(2% 10%, 6% 0, 12% 12%, 18% 2%, 26% 10%, 34% 0, 42% 9%, 50% 1%, 58% 10%, 66% 0, 74% 9%, 82% 1%, 90% 10%, 96% 0, 100% 12%, 98% 90%, 94% 100%, 88% 88%, 80% 99%, 72% 90%, 64% 100%, 56% 90%, 48% 100%, 40% 89%, 32% 99%, 24% 90%, 16% 100%, 8% 90%, 0 98%);
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-7px) rotate(var(--r, 0deg)); }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -28; }
+}
+
+.flow-dash { animation: dash 0.9s linear infinite; }
+.marquee { animation: marquee 28s linear infinite; }
+.spin-slow { animation: spin 18s linear infinite; }
+.bob { animation: bob 5s ease-in-out infinite; transform: rotate(var(--r, 0deg)); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee, .spin-slow, .bob, .flow-dash { animation: none; }
+  .press, .press:hover, .press:active { transition: none; transform: none; }
+}
