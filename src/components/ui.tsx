@@ -1,27 +1,10 @@
-import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
-import { profile } from "@/data/profile";
 
 /** Striped, paper-textured box standing in for an image that hasn't been added yet. */
 export function Placeholder({ label, className = "" }: { label: string; className?: string }) {
   return (
     <div role="img" aria-label={`Image placeholder: ${label}`} className={`ph grid place-items-center p-4 text-center ${className}`}>
       <span className="brut-sm rounded-full bg-card px-3 py-1 text-[13px] font-bold">{label}</span>
-    </div>
-  );
-}
-
-/** Portrait photo, or initials on a textured placeholder until profile.photo is set. */
-export function Portrait({ className = "", label = true }: { className?: string; label?: boolean }) {
-  if (profile.photo) {
-    return (
-      <Image src={profile.photo} alt={`Portrait of ${profile.name}`} width={560} height={700} priority className={`object-cover ${className}`} />
-    );
-  }
-  return (
-    <div role="img" aria-label={`${profile.name}: photo coming soon`} className={`ph relative grid place-items-center overflow-hidden ${className}`}>
-      <span className="font-display text-[clamp(28px,6vw,96px)] leading-none font-extrabold text-ink/20">{profile.initials}</span>
-      {label && <span className="absolute inset-x-0 bottom-4 text-center text-sm font-bold text-muted">Your photo here</span>}
     </div>
   );
 }

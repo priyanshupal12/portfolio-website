@@ -1,12 +1,12 @@
-import { about, connect, education, experience, profile, projects } from "@/data/profile";
+import { about, connect, education, experience, profile, projects, showProjects } from "@/data/profile";
 import { layers } from "@/data/system";
 import { SystemDiagram } from "./SystemDiagram";
 import { ContactForm } from "./ContactForm";
 import { CopyEmail } from "./CopyEmail";
 import { LocalTime } from "./LocalTime";
 import { SaveContact } from "./SaveContact";
-import { BranchSticker, DatabaseSticker, TrainSticker } from "./Stickers";
-import { Icon, Placeholder, Portrait, Section, SpinBadge, Star, Tag } from "./ui";
+import { BranchSticker, DatabaseSticker } from "./Stickers";
+import { Icon, Placeholder, Section, SpinBadge, Star, Tag } from "./ui";
 
 const facts = [
   { k: "Live on ProfileTap", v: "100+", sub: "profiles, 6 continents", bg: "bg-sky", r: "-rotate-2" },
@@ -18,39 +18,25 @@ const facts = [
 export function About() {
   return (
     <Section id="about" kicker="A little about me" title="Hi, I'm Priyanshu">
-      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        {/* Polaroid with tape */}
-        <figure className="relative mx-auto w-full max-w-[340px] -rotate-3">
-          <div className="tape absolute -top-4 left-1/2 z-10 h-9 w-32 -translate-x-1/2 rotate-[4deg]" aria-hidden />
-          <div className="brut bg-card p-3 pb-14">
-            <Portrait className="aspect-[4/5] w-full" />
-          </div>
-          <figcaption className="absolute inset-x-0 bottom-3 text-center font-hand text-[26px] leading-none font-bold">
-            {profile.firstName}, {profile.location.split(", ").pop()}
-          </figcaption>
-          <Star className="absolute right-0 -bottom-6 w-14 rotate-12 text-cobalt sm:-right-6 sm:w-16" />
-        </figure>
-
-        <div>
-          <div className="brut paper-tex rounded-[28px] bg-card p-7 text-[17px] sm:p-9">
-            <div className="grid gap-4 text-ink/85">
-              {about.map((p, i) => (
-                <p key={p} className={i === 0 ? "text-lg font-semibold text-ink" : ""}>
-                  {p}
-                </p>
-              ))}
-            </div>
-          </div>
-          <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {facts.map((f) => (
-              <div key={f.k} className={`brut-sm rounded-2xl p-4 ${f.bg} ${f.r}`}>
-                <dt className="text-xs font-bold">{f.k}</dt>
-                <dd className="mt-1 font-display text-xl leading-tight font-extrabold">{f.v}</dd>
-                <dd className="mt-0.5 text-xs">{f.sub}</dd>
-              </div>
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center">
+        <div className="brut paper-tex rounded-[28px] bg-card p-7 text-[17px] sm:p-9">
+          <div className="grid gap-4 text-ink/85">
+            {about.map((p, i) => (
+              <p key={p} className={i === 0 ? "text-lg font-semibold text-ink" : ""}>
+                {p}
+              </p>
             ))}
-          </dl>
+          </div>
         </div>
+        <dl className="grid grid-cols-2 gap-5">
+          {facts.map((f) => (
+            <div key={f.k} className={`brut-sm rounded-2xl p-5 ${f.bg} ${f.r}`}>
+              <dt className="text-xs font-bold">{f.k}</dt>
+              <dd className="mt-2 font-display text-[clamp(22px,2.4vw,30px)] leading-tight font-extrabold">{f.v}</dd>
+              <dd className="mt-1 text-sm">{f.sub}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </Section>
   );
@@ -58,13 +44,7 @@ export function About() {
 
 export function Experience() {
   return (
-    <Section id="experience" kicker="Where I've worked" title="Experience" className="border-y-2 border-ink bg-sky/50">
-      <figure className="mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <figcaption className="max-w-[30ch] font-hand text-[26px] leading-tight font-bold">
-          Andheri → Vasai Virar → Palghar. Every stop so far is on Mumbai&apos;s Western line.
-        </figcaption>
-        <TrainSticker className="w-full max-w-[520px]" />
-      </figure>
+    <Section id="experience" kicker="Where I've worked" title="Experience" className={`${showProjects ? "border-y-2" : "border-t-2"} border-ink bg-sky/50`}>
       <ol className="grid gap-8">
         {experience.map((j, i) => (
           <li key={j.org} className="brut rounded-[28px] bg-card p-6 sm:p-8">

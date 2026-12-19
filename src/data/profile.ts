@@ -15,8 +15,6 @@ export const profile = {
   github: "https://github.com/priyanshupal12",
   resume: "/Priyanshu_Pal_resume.pdf",
   resumeFileName: "Priyanshu_Pal_Resume.pdf",
-  // Put a portrait photo at public/images/priyanshu.jpg and set this to "/images/priyanshu.jpg".
-  photo: null as string | null,
   status: "Open to full stack roles",
 };
 
@@ -29,6 +27,10 @@ export const connect = {
   phone: null as string | null,
   // A Cal.com or Calendly link, e.g. "https://cal.com/priyanshu/intro". Shows a "Book a call" button.
   bookingUrl: null as string | null,
+  // Web app URL of the Google Apps Script in scripts/google-sheet-form.gs, e.g.
+  // "https://script.google.com/macros/s/AKfy.../exec". Messages from the contact form then become rows
+  // in your Google Sheet (and an email to you). Setup steps: README, "Contact form → Google Sheet".
+  googleSheetUrl: "https://script.google.com/macros/s/AKfycbwbK7VuU1V8qDPIB6ga1YesYD0SBinlE1R9TMF_759bljw44PTBp1g5zFrc9QQBK8k/exec" as string | null,
   // Free key from https://web3forms.com: messages from the contact form then land in your inbox
   // directly. Without it, the form opens the visitor's email app with the message filled in.
   web3formsKey: null as string | null,
@@ -113,6 +115,10 @@ export type Project = {
   linkLabel?: string;
   placeholder?: boolean;
 };
+
+// The Projects section is switched off for now. Its content below is kept: set this to true
+// to show the section and its "Projects" link in the header again.
+export const showProjects = false;
 
 export const projects: Project[] = [
   {

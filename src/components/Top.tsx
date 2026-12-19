@@ -1,6 +1,6 @@
-import { profile } from "@/data/profile";
+import { profile, showProjects } from "@/data/profile";
 import { CursorSticker, BucketSticker, LambdaSticker } from "./Stickers";
-import { DoodleArrow, Icon, Portrait, SpinBadge, Star } from "./ui";
+import { DoodleArrow, Icon, SpinBadge, Star } from "./ui";
 
 const links = [
   { href: "#system", label: "System" },
@@ -9,7 +9,7 @@ const links = [
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
-];
+].filter((l) => showProjects || l.href !== "#projects");
 
 export function Header() {
   return (
@@ -59,15 +59,7 @@ export function Hero() {
             {profile.firstName}
             <Star className="spin-slow inline-block w-[0.62em] text-cobalt" />
           </span>
-          <span className="mt-[0.06em] flex flex-wrap items-center gap-x-[0.18em]">
-            <span className="brut relative inline-block h-[0.8em] w-[1.55em] overflow-hidden rounded-full bg-sky align-middle">
-              <Portrait label={false} className="size-full" />
-            </span>
-            {profile.name.split(" ").slice(1).join(" ")}
-            <span className="font-hand text-[0.24em] leading-none font-bold tracking-normal text-cobalt">
-              ← that&apos;s me!
-            </span>
-          </span>
+          <span className="mt-[0.06em] block">{profile.name.split(" ").slice(1).join(" ")}</span>
         </h1>
 
         <div className="mt-12 grid items-start gap-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
