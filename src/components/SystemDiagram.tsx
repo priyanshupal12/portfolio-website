@@ -121,24 +121,29 @@ function FlowChain({ edgeIds, selected, onSelect }: { edgeIds: string[]; selecte
   };
   edgeIds.forEach((eid, i) => {
     const e = edges.find((x) => x.id === eid)!;
-    if (i === 0 || !shown.has(e.from)) {
-      if (!shown.has(e.from)) items.push(box(e.from));
+    // A box that starts a new branch gets a gap, so it doesn't read as linked to the box above it.
+    if (!shown.has(e.from)) {
+      if (i > 0) items.push(<div key={`g-${eid}`} className="h-4" aria-hidden />);
+      items.push(box(e.from));
     }
     const branch = e.from !== last;
+    const into = shown.has(e.to);
     items.push(
       <div key={`c-${eid}`} className="flex items-center gap-3 py-1 pl-6" aria-hidden>
-        <svg viewBox="0 0 16 40" className="h-10 w-4 text-cobalt">
-          <path d="M8 0v32" stroke="currentColor" strokeWidth="3" strokeDasharray="5 4" />
-          <path d="M2 28l6 10 6-10Z" fill="currentColor" />
-        </svg>
+        {into ? (
+          <span className="w-4 text-center font-mono text-base font-bold text-cobalt">↳</span>
+        ) : (
+          <svg viewBox="0 0 16 40" className="h-10 w-4 text-cobalt">
+            <path d="M8 0v32" stroke="currentColor" strokeWidth="3" strokeDasharray="5 4" />
+            <path d="M2 28l6 10 6-10Z" fill="currentColor" />
+          </svg>
+        )}
         <span className="font-mono text-xs font-bold text-cobalt">
-          {branch ? `from ${byId[e.from].title}` : ""}
-          {branch && e.label ? " · " : ""}
-          {e.label}
+          {[branch ? `from ${byId[e.from].title}` : "", e.label, into ? `into ${byId[e.to].title}` : ""].filter(Boolean).join(" · ")}
         </span>
       </div>,
     );
-    if (!shown.has(e.to)) items.push(box(e.to));
+    if (!into) items.push(box(e.to));
   });
   return <div className="dots brut mt-6 rounded-[24px] bg-card p-4 md:hidden">{items}</div>;
 }
